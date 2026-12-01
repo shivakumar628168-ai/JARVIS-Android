@@ -1,0 +1,88 @@
+# Dependencies and environment secrets
+node_modules/
+.env*
+!.env.example
+
+# Private data and logs
+*.db
+*.sqlite
+*.sqlite3
+*.log
+*.gguf
+*.pem
+*.p12
+*.pfx
+*.keystore
+*.jks
+
+# Generated Android packages and build output
+*.apk
+*.aab
+*.dex
+build/
+build-*/
+build*/
+android-app/build/
+
+# Backups and temporary files
+backup/
+backup-*/
+backup*/
+backups/
+*.bak*
+*.backup*
+*.before-*
+*.pre-*
+*-backup*
+*.memory-backup
+
+# Private diagnostics and generated files
+*-inspection.txt
+*-tokenize.json
+*-write-test.txt
+jarvis-debug*
+jarvis-memory.json
+jarvis-memory-before-sqlite.json
+server-before-sqlite.js
+build-check-*.jar
+*.brain-dump*
+
+# Accidental terminal-created files
+-H
+-alias
+-d
+-keystore
+-storetype
+
+# Additional dated backups
+*.before_*
+*-before-*/
+before-*/
+*-backup-*/
+public/generated/
+
+# Accidental terminal files
+/EOF
+/PY
+/else:
+/span
+/{
+/}
+
+# Old inspection folders and accidental files
+jarvis-upgrade-check-*/
+server.jsnode*
+
+# JARVIS coding agent workspace
+/coding-agent/projects/
+/coding-agent/reviews/
+/coding-agent/backups/
+
+# Local secrets and Android build artifacts
+.env
+/android-app/build/
+/build-apk-bluetooth/
+/jarvis-memory.db
+/jarvis-tasks.db
+/jarvis.db
+/jarvis-tokenize.json

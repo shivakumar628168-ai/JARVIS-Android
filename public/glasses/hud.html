@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#020805">
+<title>JARVIS Experimental HUD 1.0</title>
+<link rel="stylesheet" href="hud.css">
+</head>
+<body>
+<main class="hud" id="hud">
+
+  <header class="top">
+    <div>
+      <div class="brand">J.A.R.V.I.S.</div>
+      <div class="sub">PERSONAL AI SYSTEM</div>
+    </div>
+    <div class="status">
+      <span class="dot"></span> SYSTEM ONLINE
+    </div>
+  </header>
+
+  <section class="time-panel">
+    <div id="clock">00:00</div>
+    <div id="date">LOADING DATE</div>
+  </section>
+
+  <section class="grid">
+    <div class="panel">
+      <span class="label">AI ENGINE</span>
+      <strong id="aiStatus">STANDBY</strong>
+    </div>
+    <div class="panel">
+      <span class="label">BATTERY</span>
+      <strong id="battery">--%</strong>
+    </div>
+    <div class="panel">
+      <span class="label">CONNECTION</span>
+      <strong id="connection">CHECKING</strong>
+    </div>
+    <div class="panel">
+      <span class="label">HUD VERSION</span>
+      <strong>1.0 EXP</strong>
+    </div>
+  </section>
+
+  <section class="message">
+    <div class="label">JARVIS MESSAGE</div>
+    <div id="message">Good evening. All systems ready.</div>
+  </section>
+
+  <section class="voice">
+    <div class="voice-ring" id="voiceRing">J</div>
+    <div>
+      <div class="label">VOICE INTERFACE</div>
+      <strong id="voiceStatus">VOICE STANDBY</strong>
+    </div>
+  </section>
+
+  <footer>
+    <span>SHIVASURYA</span>
+    <span>EXPERIMENTAL HUD</span>
+  </footer>
+
+</main>
+
+<nav class="controls">
+  <button id="mirrorBtn">MIRROR: OFF</button>
+  <button id="demoBtn">TEST MESSAGE</button>
+  <button id="fullscreenBtn">FULLSCREEN</button>
+</nav>
+
+<script src="hud.js"></script>
+</body>
+</html>

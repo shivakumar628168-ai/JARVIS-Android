@@ -1,0 +1,177 @@
+:root {
+  --green: #42ff9b;
+  --dim: #168c53;
+  --background: #020805;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--green);
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+.hud {
+  width: min(100%, 650px);
+  min-height: 100vh;
+  margin: auto;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 25px;
+  text-shadow: 0 0 8px #24ff83;
+}
+
+.top, footer, .status, .voice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: 5px;
+}
+
+.sub, .label, footer, .status, .time-panel div:last-child {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #31c879;
+}
+
+.status {
+  gap: 7px;
+  font-size: 9px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 12px var(--green);
+}
+
+.time-panel {
+  text-align: center;
+  padding: 20px 0;
+  border-top: 1px solid #176c43;
+  border-bottom: 1px solid #176c43;
+}
+
+#clock {
+  font-size: clamp(65px, 18vw, 110px);
+  font-weight: 300;
+  letter-spacing: 5px;
+}
+
+.time-panel div:last-child {
+  margin-top: 8px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.panel {
+  border: 1px solid #176c43;
+  padding: 17px 12px;
+  background: rgba(20, 100, 55, 0.07);
+}
+
+.panel strong {
+  display: block;
+  margin-top: 12px;
+  font-size: 15px;
+}
+
+.message {
+  border-left: 2px solid var(--green);
+  padding: 15px;
+  background: rgba(30, 180, 90, 0.07);
+}
+
+#message {
+  margin-top: 12px;
+  font-size: 15px;
+}
+
+.voice {
+  justify-content: flex-start;
+  gap: 18px;
+}
+
+.voice-ring {
+  width: 55px;
+  height: 55px;
+  border: 1px solid var(--green);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 25px;
+  box-shadow: 0 0 15px #168c53;
+}
+
+.voice strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+footer {
+  padding-top: 15px;
+  border-top: 1px solid #176c43;
+}
+
+.controls {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px;
+  background: #020805;
+}
+
+button {
+  border: 1px solid var(--dim);
+  color: var(--green);
+  background: #07140c;
+  padding: 12px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  border-radius: 5px;
+}
+
+button:active {
+  background: #124b2b;
+}
+
+.hud.mirrored {
+  transform: scaleX(-1);
+}
+
+body:has(.hud.mirrored) .controls {
+  transform: none;
+}
+
+@media (max-width: 380px) {
+  .hud {
+    padding: 16px;
+  }
+
+  .brand {
+    font-size: 22px;
+  }
+}

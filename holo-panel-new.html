@@ -1,0 +1,179 @@
+<!-- HOLO REMOTE CONTROL PANEL -->
+<div id="holoRemoteOverlay" class="holo-overlay" hidden>
+  <section class="holo-panel" role="dialog" aria-modal="true" aria-labelledby="holoTitle">
+
+    <header class="holo-header">
+      <div>
+        <span class="holo-eyebrow">J.A.R.V.I.S. DEVICE NETWORK</span>
+        <h2 id="holoTitle">HOLO REMOTE</h2>
+        <p>UNIVERSAL CONTROL CENTRE</p>
+      </div>
+      <button id="holoClose" type="button">✕</button>
+    </header>
+
+    <div class="holo-connection">
+      <span class="holo-status-dot"></span>
+      <span id="holoConnectionStatus">NO DEVICE CONNECTED</span>
+    </div>
+
+    <!-- MAIN DEVICE SCREEN -->
+    <div id="holoHomeView" class="holo-view">
+      <div class="holo-scan-actions">
+        <button type="button" data-holo-action="scan">⌕ SCAN WI-FI</button>
+        <button type="button" data-holo-action="pair">⌁ PAIR BLUETOOTH</button>
+      </div>
+
+      <div class="holo-section-title">YOUR SMART DEVICES</div>
+      <div class="holo-device-grid">
+        <button type="button" data-holo-screen="tv">▣<span>TV</span></button>
+        <button type="button" data-holo-screen="ac">❄<span>AC</span></button>
+        <button type="button" data-holo-screen="fans">✺<span>FANS</span></button>
+        <button type="button" data-holo-screen="audio">♫<span>AUDIO</span></button>
+        <button type="button" data-holo-screen="lights">☼<span>LIGHTS</span></button>
+        <button type="button" data-holo-screen="plugs">⏻<span>PLUGS</span></button>
+        <button type="button" data-holo-screen="security">◉<span>SECURITY</span></button>
+        <button type="button" data-holo-screen="sensors">⌁<span>SENSORS</span></button>
+        <button type="button" data-holo-screen="other">＋<span>OTHER</span></button>
+      </div>
+    </div>
+
+    <!-- TV SCREEN -->
+    <div id="holoTvView" class="holo-view" hidden>
+      <button type="button" data-holo-back>← BACK</button>
+      <h3>TELEVISION CONTROL</h3>
+
+      <div class="holo-tv-preview">
+        <div class="holo-tv-screen">
+          <span>J.A.R.V.I.S.</span>
+          <small>TV SCREEN PREVIEW</small>
+          <div id="holoTvCursor">●</div>
+        </div>
+      </div>
+
+      <div class="holo-menu-grid">
+        <button type="button" data-holo-screen="touchpad">✥ TOUCHPAD</button>
+        <button type="button" data-holo-screen="keyboard">⌨ KEYBOARD</button>
+        <button type="button" data-holo-screen="tvbuttons">◉ TV BUTTONS</button>
+        <button type="button" data-holo-screen="apps">▦ TV APPS</button>
+      </div>
+    </div>
+
+    <!-- TOUCHPAD SCREEN -->
+    <div id="holoTouchpadView" class="holo-view" hidden>
+      <button type="button" data-holo-back>← BACK</button>
+      <h3>WIRELESS TOUCHPAD</h3>
+      <div class="holo-touchpad" id="holoTouchpad">
+        <span>TOUCH & SWIPE</span>
+        <small>TV cursor control area</small>
+      </div>
+      <div class="holo-direction-controls">
+        <button type="button" data-holo-action="up">▲</button>
+        <div>
+          <button type="button" data-holo-action="left">◀</button>
+          <button type="button" data-holo-action="select">OK</button>
+          <button type="button" data-holo-action="right">▶</button>
+        </div>
+        <button type="button" data-holo-action="down">▼</button>
+      </div>
+    </div>
+
+    <!-- KEYBOARD SCREEN -->
+    <div id="holoKeyboardView" class="holo-view" hidden>
+      <button type="button" data-holo-back>← BACK</button>
+      <h3>WIRELESS KEYBOARD</h3>
+      <input id="holoKeyboardInput" type="text"
+        placeholder="Type to search..." autocomplete="off">
+      <div class="holo-key-grid">
+        <button type="button" data-holo-key="Q">Q</button>
+        <button type="button" data-holo-key="W">W</button>
+        <button type="button" data-holo-key="E">E</button>
+        <button type="button" data-holo-key="R">R</button>
+        <button type="button" data-holo-key="T">T</button>
+        <button type="button" data-holo-key="Y">Y</button>
+        <button type="button" data-holo-key="U">U</button>
+        <button type="button" data-holo-key="I">I</button>
+        <button type="button" data-holo-key="O">O</button>
+        <button type="button" data-holo-key="P">P</button>
+        <button type="button" data-holo-key="A">A</button>
+        <button type="button" data-holo-key="S">S</button>
+        <button type="button" data-holo-key="D">D</button>
+        <button type="button" data-holo-key="F">F</button>
+        <button type="button" data-holo-key="G">G</button>
+        <button type="button" data-holo-key="H">H</button>
+        <button type="button" data-holo-key="J">J</button>
+        <button type="button" data-holo-key="K">K</button>
+        <button type="button" data-holo-key="L">L</button>
+        <button type="button" data-holo-key="SPACE">SPACE</button>
+        <button type="button" data-holo-key="BACKSPACE">⌫</button>
+      </div>
+      <button type="button" data-holo-action="send-text">SEND</button>
+    </div>
+
+    <!-- TV BUTTONS SCREEN -->
+    <div id="holoTvbuttonsView" class="holo-view" hidden>
+      <button type="button" data-holo-back>← BACK</button>
+      <h3>TV BUTTONS</h3>
+      <div class="holo-tv-controls">
+        <button type="button" data-holo-action="power">⏻ POWER</button>
+        <button type="button" data-holo-action="home">⌂ HOME</button>
+        <button type="button" data-holo-action="back">↶ BACK</button>
+        <button type="button" data-holo-action="mute">🔇 MUTE</button>
+        <button type="button" data-holo-action="volume-down">－ VOL</button>
+        <button type="button" data-holo-action="volume-up">＋ VOL</button>
+        <button type="button" data-holo-action="previous">|◀</button>
+        <button type="button" data-holo-action="play-pause">▶ / ❚❚</button>
+        <button type="button" data-holo-action="next">▶|</button>
+      </div>
+      <div class="holo-direction-controls">
+        <button type="button" data-holo-action="up">▲</button>
+        <div>
+          <button type="button" data-holo-action="left">◀</button>
+          <button type="button" data-holo-action="select">OK</button>
+          <button type="button" data-holo-action="right">▶</button>
+        </div>
+        <button type="button" data-holo-action="down">▼</button>
+      </div>
+    </div>
+
+    <!-- TV APPS SCREEN -->
+    <div id="holoAppsView" class="holo-view" hidden>
+      <button type="button" data-holo-back>← BACK</button>
+      <h3>TV APPLICATIONS</h3>
+      <div class="holo-menu-grid">
+        <button type="button" data-holo-app="youtube">▶ YOUTUBE</button>
+        <button type="button" data-holo-app="playstore">▣ PLAY STORE</button>
+      </div>
+    </div>
+
+    <!-- AIR CONDITIONER SCREEN -->
+    <div id="holoAcView" class="holo-view" hidden>
+      <button type="button" data-holo-back>← BACK</button>
+      <h3>AIR CONDITIONER</h3>
+      <div class="holo-ac-display">
+        <span id="holoAcTemperature">24°C</span>
+        <small>TARGET TEMPERATURE</small>
+      </div>
+      <div class="holo-ac-controls">
+        <button type="button" data-holo-action="ac-down">－</button>
+        <button type="button" data-holo-action="ac-up">＋</button>
+        <button type="button" data-holo-action="ac-power">⏻ POWER</button>
+        <button type="button" data-holo-action="ac-mode">MODE</button>
+        <button type="button" data-holo-action="ac-fan">FAN SPEED</button>
+        <button type="button" data-holo-action="ac-swing">SWING</button>
+      </div>
+    </div>
+
+    <!-- OTHER DEVICE SCREENS -->
+    <div id="holoGenericView" class="holo-view" hidden>
+      <button type="button" data-holo-back>← BACK</button>
+      <h3 id="holoGenericTitle">DEVICE CONTROL</h3>
+      <p>Connect a compatible device to configure its controls.</p>
+    </div>
+
+    <p class="holo-note">
+      Device control depends on compatible hardware and supported connection protocols.
+      Some infrared-only devices require an external IR accessory.
+    </p>
+  </section>
+</div>
+<!-- END HOLO REMOTE CONTROL PANEL -->

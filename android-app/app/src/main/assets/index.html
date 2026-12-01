@@ -1,0 +1,1150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="JARVIS bilingual AI assistant">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/style.css?v=87">
+  <title>JARVIS AI</title>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.css">
+</head>
+<body>
+  <main class="app">
+<!-- JARVIS HOLOGRAPHIC DASHBOARD -->
+<div id="jarvisDashboard" class="jarvis-dashboard" hidden>
+  <div class="hud-panel">
+
+    <div class="hud-header">
+      <div>
+        <span class="hud-eyebrow">STARK SYSTEMS</span>
+        <h2>J.A.R.V.I.S.</h2>
+        <p>PERSONAL COMMAND CENTRE</p>
+      </div>
+      <button id="closeDashboard" type="button" aria-label="Close dashboard">✕</button>
+    </div>
+
+    <div class="hud-status">
+      <span class="hud-dot"></span>
+      SYSTEM ONLINE
+      <span>ALL SYSTEMS</span>
+    </div>
+
+    <div class="hud-pages" id="hudPages">
+      <section class="hud-page" aria-label="Command centre page one">
+        <div class="hud-grid">
+      <button class="hud-item" data-hud="camera" type="button">
+        <span>◎</span><b>CAMERA</b><small>Visual analysis</small>
+      </button>
+
+      <button class="hud-item" data-hud="conversation" type="button">
+        <span>◉</span><b>CHAT</b><small>Talk to JARVIS</small>
+      </button>
+
+      <button class="hud-item" data-hud="navigation" type="button">
+        <span>➤</span><b>NAVIGATION</b><small>Maps & routes</small>
+      </button>
+
+      <button class="hud-item" data-hud="sms" type="button">
+        <span>✉</span><b>SMS</b><small>Text messaging</small>
+      </button>
+
+      <button class="hud-item" data-hud="phone" type="button">
+        <span>⌕</span><b>PHONE</b><small>Phone app</small>
+      </button>
+
+      <button class="hud-item" data-hud="images" type="button">
+        <span>▧</span><b>IMAGES</b><small>Image tools</small>
+      </button>
+
+      <button class="hud-item" data-hud="search" type="button">
+        <span>⌕</span><b>WEB SEARCH</b><small>Find information</small>
+      </button>
+
+      <button class="hud-item" data-hud="tools" type="button">
+        <span>⚙</span><b>TOOLS</b><small>JARVIS tools</small>
+      </button>
+
+      <button class="hud-item" data-hud="settings" type="button">
+        <span>☷</span><b>SETTINGS</b><small>System controls</small>
+      </button>
+        </div>
+      </section>
+      <section class="hud-page" aria-label="Command centre page two">
+        <div class="hud-grid">
+          <button class="hud-item" data-hud="holo-remote" type="button">
+            <span>⌁</span><b>HOLO REMOTE</b><small>Universal device control</small>
+          </button>
+        </div>
+      </section>
+    </div>
+    <div class="hud-page-hint">SWIPE LEFT OR RIGHT TO EXPLORE</div>
+
+    <div class="hud-footer">
+      <span>J.A.R.V.I.S. INTERFACE</span>
+      <span>SECURE CONNECTION</span>
+    </div>
+
+  </div>
+</div>
+
+<!-- HOLO REMOTE CONTROL PANEL -->
+<div id="holoRemoteOverlay" class="holo-overlay" hidden>
+  <section class="holo-panel" role="dialog" aria-modal="true" aria-labelledby="holoTitle">
+
+    <header class="holo-header">
+      <div>
+        <span class="holo-eyebrow">J.A.R.V.I.S. DEVICE NETWORK</span>
+        <h2 id="holoTitle">HOLO REMOTE</h2>
+        <p>UNIVERSAL CONTROL CENTRE</p>
+      </div>
+      <button id="holoClose" type="button">✕</button>
+    </header>
+
+    <div class="holo-connection">
+      <span class="holo-status-dot"></span>
+      <span id="holoConnectionStatus">NO DEVICE CONNECTED</span>
+    </div>
+
+    <!-- MAIN DEVICE SCREEN -->
+    <div id="holoHomeView" class="holo-view">
+      <div class="holo-scan-actions">
+        <button type="button" data-holo-action="scan">⌕ SCAN WI-FI</button>
+        <button type="button" data-holo-action="pair">⌁ PAIR BLUETOOTH</button>
+      </div>
+
+      <div class="holo-section-title">YOUR SMART DEVICES</div>
+      <div class="holo-device-grid">
+        <button type="button" data-holo-screen="tv">▣<span>TV</span></button>
+        <button type="button" data-holo-screen="ac">❄<span>AC</span></button>
+        <button type="button" data-holo-screen="fans">✺<span>FANS</span></button>
+        <button type="button" data-holo-screen="audio">♫<span>AUDIO</span></button>
+        <button type="button" data-holo-screen="lights">☼<span>LIGHTS</span></button>
+        <button type="button" data-holo-screen="plugs">⏻<span>PLUGS</span></button>
+        <button type="button" data-holo-screen="security">◉<span>SECURITY</span></button>
+        <button type="button" data-holo-screen="sensors">⌁<span>SENSORS</span></button>
+        <button type="button" data-holo-screen="other">＋<span>OTHER</span></button>
+      </div>
+
+      <div class="holo-section-title">INFRARED REMOTE</div>
+      <div class="holo-ir-card">
+        <div>
+          <strong>BUILT-IN IR BLASTER</strong>
+          <p id="holoIrStatus">CHECKING DEVICE HARDWARE...</p>
+        </div>
+        <span id="holoIrIndicator">◉</span>
+      </div>
+    </div>
+
+    <!-- TV SCREEN -->
+    <div id="holoTvView" class="holo-view" hidden>
+      <button type="button" data-holo-back>← BACK</button>
+      <h3>TELEVISION CONTROL</h3>
+
+      <div class="holo-tv-preview">
+        <div class="holo-tv-screen">
+          <span>J.A.R.V.I.S.</span>
+          <small>TV SCREEN PREVIEW</small>
+          <div id="holoTvCursor">●</div>
+        </div>
+      </div>
+
+      <div class="holo-menu-grid">
+        <button type="button" data-holo-screen="touchpad">✥ TOUCHPAD</button>
+        <button type="button" data-holo-screen="keyboard">⌨ KEYBOARD</button>
+        <button type="button" data-holo-screen="tvbuttons">◉ TV BUTTONS</button>
+        <button type="button" data-holo-screen="apps">▦ TV APPS</button>
+      </div>
+    </div>
+
+    <!-- TOUCHPAD SCREEN -->
+    <div id="holoTouchpadView" class="holo-view" hidden>
+      <button type="button" data-holo-back>← BACK</button>
+      <h3>WIRELESS TOUCHPAD</h3>
+      <div class="holo-touchpad" id="holoTouchpad">
+        <span>TOUCH & SWIPE</span>
+        <small>TV cursor control area</small>
+      </div>
+      <div class="holo-direction-controls">
+        <button type="button" data-holo-action="up">▲</button>
+        <div>
+          <button type="button" data-holo-action="left">◀</button>
+          <button type="button" data-holo-action="select">OK</button>
+          <button type="button" data-holo-action="right">▶</button>
+        </div>
+        <button type="button" data-holo-action="down">▼</button>
+      </div>
+    </div>
+
+    <!-- KEYBOARD SCREEN -->
+    <div id="holoKeyboardView" class="holo-view" hidden>
+      <button type="button" data-holo-back>← BACK</button>
+      <h3>WIRELESS KEYBOARD</h3>
+      <input id="holoKeyboardInput" type="text"
+        placeholder="Type to search..." autocomplete="off">
+      <div class="holo-key-grid">
+        <button type="button" data-holo-key="Q">Q</button>
+        <button type="button" data-holo-key="W">W</button>
+        <button type="button" data-holo-key="E">E</button>
+        <button type="button" data-holo-key="R">R</button>
+        <button type="button" data-holo-key="T">T</button>
+        <button type="button" data-holo-key="Y">Y</button>
+        <button type="button" data-holo-key="U">U</button>
+        <button type="button" data-holo-key="I">I</button>
+        <button type="button" data-holo-key="O">O</button>
+        <button type="button" data-holo-key="P">P</button>
+        <button type="button" data-holo-key="A">A</button>
+        <button type="button" data-holo-key="S">S</button>
+        <button type="button" data-holo-key="D">D</button>
+        <button type="button" data-holo-key="F">F</button>
+        <button type="button" data-holo-key="G">G</button>
+        <button type="button" data-holo-key="H">H</button>
+        <button type="button" data-holo-key="J">J</button>
+        <button type="button" data-holo-key="K">K</button>
+        <button type="button" data-holo-key="L">L</button>
+        <button type="button" data-holo-key="SPACE">SPACE</button>
+        <button type="button" data-holo-key="BACKSPACE">⌫</button>
+      </div>
+      <button type="button" data-holo-action="send-text">SEND</button>
+    </div>
+
+    <!-- TV BUTTONS SCREEN -->
+    <div id="holoTvbuttonsView" class="holo-view" hidden>
+      <button type="button" data-holo-back>← BACK</button>
+      <h3>TV BUTTONS</h3>
+      <div class="holo-tv-controls">
+        <button type="button" data-holo-action="power">⏻ POWER</button>
+        <button type="button" data-holo-action="home">⌂ HOME</button>
+        <button type="button" data-holo-action="back">↶ BACK</button>
+        <button type="button" data-holo-action="mute">🔇 MUTE</button>
+        <button type="button" data-holo-action="volume-down">－ VOL</button>
+        <button type="button" data-holo-action="volume-up">＋ VOL</button>
+        <button type="button" data-holo-action="previous">|◀</button>
+        <button type="button" data-holo-action="play-pause">▶ / ❚❚</button>
+        <button type="button" data-holo-action="next">▶|</button>
+      </div>
+      <div class="holo-direction-controls">
+        <button type="button" data-holo-action="up">▲</button>
+        <div>
+          <button type="button" data-holo-action="left">◀</button>
+          <button type="button" data-holo-action="select">OK</button>
+          <button type="button" data-holo-action="right">▶</button>
+        </div>
+        <button type="button" data-holo-action="down">▼</button>
+      </div>
+    </div>
+
+    <!-- TV APPS SCREEN -->
+    <div id="holoAppsView" class="holo-view" hidden>
+      <button type="button" data-holo-back>← BACK</button>
+      <h3>TV APPLICATIONS</h3>
+      <div class="holo-menu-grid">
+        <button type="button" data-holo-app="youtube">▶ YOUTUBE</button>
+        <button type="button" data-holo-app="playstore">▣ PLAY STORE</button>
+      </div>
+    </div>
+
+    <!-- AIR CONDITIONER SCREEN -->
+    <div id="holoAcView" class="holo-view" hidden>
+      <button type="button" data-holo-back>← BACK</button>
+      <h3>AIR CONDITIONER</h3>
+      <div class="holo-ac-display">
+        <span id="holoAcTemperature">24°C</span>
+        <small>TARGET TEMPERATURE</small>
+      </div>
+      <div class="holo-ac-controls">
+        <button type="button" data-holo-action="ac-down">－</button>
+        <button type="button" data-holo-action="ac-up">＋</button>
+        <button type="button" data-holo-action="ac-power">⏻ POWER</button>
+        <button type="button" data-holo-action="ac-mode">MODE</button>
+        <button type="button" data-holo-action="ac-fan">FAN SPEED</button>
+        <button type="button" data-holo-action="ac-swing">SWING</button>
+      </div>
+    </div>
+
+    <!-- OTHER DEVICE SCREENS -->
+    <div id="holoGenericView" class="holo-view" hidden>
+      <button type="button" data-holo-back>← BACK</button>
+      <h3 id="holoGenericTitle">DEVICE CONTROL</h3>
+      <p>Connect a compatible device to configure its controls.</p>
+    </div>
+
+    <p class="holo-note">
+      Device control depends on compatible hardware and supported connection protocols.
+      Some infrared-only devices require an external IR accessory.
+    </p>
+  </section>
+</div>
+<!-- END HOLO REMOTE CONTROL PANEL -->
+
+<!-- JARVIS SMS CENTRE -->
+<div id="smsCentreOverlay" class="sms-overlay" hidden>
+  <section class="sms-panel" role="dialog" aria-modal="true" aria-labelledby="smsCentreTitle">
+    <header class="sms-header">
+      <div>
+        <span class="sms-eyebrow">J.A.R.V.I.S. COMMUNICATIONS</span>
+        <h2 id="smsCentreTitle">SMS CENTRE</h2>
+        <p>HOLOGRAPHIC MESSAGE INTERFACE</p>
+      </div>
+      <button id="smsCentreClose" type="button" aria-label="Close SMS Centre">✕</button>
+    </header>
+
+    <div class="sms-status">
+      <span class="sms-status-dot"></span>
+      <span>MESSAGE ACCESS NOT CONNECTED</span>
+    </div>
+
+    <div class="sms-setup">
+      <button id="smsDefaultButton" type="button">
+        SET AS DEFAULT SMS APP
+      </button>
+      <p id="smsSetupHint">Choose J.A.R.V.I.S. in Android's confirmation dialog.</p>
+    </div>
+
+    <div class="sms-tabs">
+      <button type="button" class="sms-tab active" data-sms-tab="inbox">INBOX</button>
+      <button type="button" class="sms-tab" data-sms-tab="contacts">CONTACTS</button>
+      <button type="button" class="sms-tab" data-sms-tab="compose">NEW MESSAGE</button>
+    </div>
+
+    <div class="sms-view" data-sms-view="inbox">
+      <label class="sms-search-wrap">
+        <span>⌕</span>
+        <input id="smsSearch" type="search" placeholder="Search conversations" disabled>
+      </label>
+      <div class="sms-empty">
+        <div class="sms-empty-icon">✉</div>
+        <h3>YOUR INBOX AWAITS</h3>
+        <p>SMS access will appear here after JARVIS is configured as your default SMS app and you approve the required access.</p>
+      </div>
+    </div>
+
+    <div class="sms-view" data-sms-view="contacts" hidden>
+      <div class="sms-empty">
+        <div class="sms-empty-icon">◎</div>
+        <h3>CONTACT NETWORK</h3>
+        <p>Your contacts will be available here after you grant contact access.</p>
+      </div>
+    </div>
+
+    <div class="sms-view" data-sms-view="compose" hidden>
+      <div class="sms-compose-placeholder">
+        <label for="smsRecipient">RECIPIENT</label>
+        <input id="smsRecipient" type="tel" placeholder="Phone number" disabled>
+        <label for="smsMessage">MESSAGE</label>
+        <textarea id="smsMessage" rows="4" placeholder="Write a message..." disabled></textarea>
+        <button type="button" disabled class="sms-send-button">➤ SEND MESSAGE</button>
+        <p>Sending will be enabled after Android SMS integration is completed.</p>
+      </div>
+    </div>
+
+    <footer class="sms-footer">
+      <span>SECURE LOCAL INTERFACE</span>
+      <span>J.A.R.V.I.S. 3.4</span>
+    </footer>
+  </section>
+</div>
+<!-- END JARVIS SMS CENTRE -->
+
+
+<!-- END JARVIS DASHBOARD -->
+    <div id="drawerOverlay" class="drawer-overlay" hidden></div>
+    <aside id="jarvisDrawer" class="jarvis-drawer" aria-hidden="true">
+      <div class="drawer-head">
+        <b>J.A.R.V.I.S.</b>
+        <button id="drawerClose" type="button" aria-label="Close menu">✕</button>
+      </div>
+
+      <button class="drawer-item" data-action="new-chat">＋ New Chat</button>
+      <div class="drawer-label">WORKSPACE</div>
+      <button class="drawer-item" data-action="recent">◷ Recent Chats</button>
+      <button class="drawer-item" data-action="images">▧ Images</button>
+      <button class="drawer-item" data-action="camera">◎ Camera</button>
+      <button class="drawer-item" data-action="search">⌕ Web Search</button>
+      <button class="drawer-item" data-action="navigation">➤ Navigation</button>
+
+      <div class="drawer-label">PERSONALIZE</div>
+      <button class="drawer-item" data-action="tools">⚙ Tools</button>
+<button class="drawer-item" data-action="gesture">✋ GESTURE CONTROL</button>
+<button class="drawer-item" data-action="settings">☷ Settings</button>
+
+
+      <div class="drawer-footer">SHIVASURYA · JARVIS 3.5</div>
+    </aside>
+
+    <header class="top">
+      <div class="brand"><span class="brand-dot"></span><div><b>J.A.R.V.I.S.</b><small>PERSONAL AI SYSTEM</small></div></div>
+      <div class="top-right">
+      <span id="status" class="status">● OFFLINE</span>
+      <span id="battery" class="battery">🔋 --%</span>
+    </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-heading">
+  <p class="eyebrow">YOUR PERSONAL ASSISTANT</p>
+</div>
+      <div id="activity" class="activity">READY WHEN YOU ARE</div>
+      <p class="hint">Tap to speak</p>
+        </section>
+<section class="controls">
+  <div id="energyRing" class="energy-ring">
+      <canvas id="energyParticles" class="energy-particles" aria-hidden="true"></canvas>
+      <button id="mic" class="mic-button" type="button" aria-label="Start voice input">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5m-4 0h8"/></svg>
+      </button>
+    </div>
+
+  </div>
+
+
+    <div class="quick-controls">
+      <div class="quick-control">
+        <button id="drawerOpen" class="quick-circle" type="button" aria-label="Open menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+        <span>MENU</span>
+      </div>
+
+      <div class="quick-control">
+        <button id="keyboardToggle" class="keyboard-toggle" type="button" aria-label="Open chat" aria-expanded="false"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<rect x="2.5" y="5" width="19" height="14" rx="2.5"/>
+<path d="M6 9h.01M9 9h.01M12 9h.01M15 9h.01M18 9h.01M7 12h.01M10 12h.01M13 12h.01M16 12h.01M8 15h8"/>
+</svg></button>
+        <span>CHAT</span>
+      </div>
+
+      <div class="quick-control">
+        <button id="dashboardOpen" class="quick-circle dashboard-toggle" type="button" aria-label="Open JARVIS dashboard">
+          <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="6" y="6" width="12" height="12" rx="2"/>
+            <path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/>
+            <path d="M9 9h6v6H9z"/>
+          </svg>
+        </button>
+        <span>ARM</span>
+      </div>
+    </div>
+</section>
+
+    <div id="cameraBox" hidden>
+      <div class="camera-visual-stage">
+      <video id="cameraPreview" autoplay playsinline></video>
+      <div id="visualAnalysisHud" hidden aria-live="polite">
+        <div class="visual-hud-title">J.A.R.V.I.S</div>
+        <div class="visual-hud-subtitle">VISUAL ANALYSIS</div>
+        <div class="visual-hud-lock">
+          <span class="focus-corner tl"></span>
+          <span class="focus-corner tr"></span>
+          <span id="visualHudStatus">ANALYZING</span>
+          <span class="focus-corner bl"></span>
+          <span class="focus-corner br"></span>
+        </div>
+      </div>
+    </div>
+      <button id="capturePhoto" type="button" aria-label="Capture"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h3l2-3h6l2 3h3a2 2 0 0 1 2 2v10H2V9a2 2 0 0 1 2-2z"/><circle cx="12" cy="13" r="3"/></svg></button>
+      <button id="chooseImage" type="button" aria-label="Gallery"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></button>
+      <button id="closeCamera" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 6-12 12M6 6l12 12"/></svg></button>
+      <input id="imageUpload" type="file" accept="image/*" hidden>
+      <canvas id="cameraCanvas" hidden></canvas>
+      <p id="cameraResult"></p>
+    </div>
+
+    <section id="navigation" aria-label="JARVIS Navigation">
+      <div class="nav-hud-heading">J.A.R.V.I.S</div>
+      <h3 class="nav-hud-title">NAVIGATION</h3>
+      <p class="nav-hud-subtitle">DESTINATION & ROUTE SYSTEM</p>
+      <button id="closeNavigation" type="button" aria-label="Close navigation">×</button>
+      <button id="navViewToggle" type="button" aria-label="Switch to 2D map">2D</button>
+      <button id="navLocate" type="button" aria-label="Locate my current position" title="Locate Me">◎</button>
+      <input id="destination" type="text" placeholder="Enter destination...">
+      <button id="navSearch" type="button" aria-label="Search destination" title="Search destination">
+        <svg viewBox="0 0 24 24" width="23" height="23"
+             fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="10.8" cy="10.8" r="6.8"/>
+          <path d="m16 16 5 5"/>
+        </svg>
+      </button>
+      <div id="jarvisMap"></div>
+      <div id="routeInfo">AWAITING DESTINATION</div>
+      <button id="navigate" type="button">➤  NAVIGATE WITH MAPS</button>
+      <button id="navStartStop" type="button" disabled>START</button>
+      <p id="navStatus"></p>
+    </section>
+
+    
+
+    <section id="recentChatsPanel" hidden>
+      <h3>RECENT CONVERSATIONS</h3>
+      <div id="recentChatsList"></div>
+      <button id="closeRecentChats" type="button">Close History</button>
+    </section>
+
+    <section id="settingsPanel" hidden>
+  <button id="settingsThemesToggle" class="settings-sounds-toggle"
+          type="button" aria-expanded="false">
+    Themes <span id="settingsThemesArrow">▾</span>
+  </button>
+
+  <div id="settingsThemesPanel" hidden>
+    <section id="themesPanel" hidden>
+      
+      <button class="theme-choice" data-theme="ash" type="button">◐ Matte Black & Ash</button>
+      <button class="theme-choice" data-theme="blue" type="button">✦ Neon Blue</button>
+      <button class="theme-choice" data-theme="purple" type="button">✧ Neon Purple</button>
+    </section>
+
+  </div>
+  <button id="settingsSoundsToggle" class="settings-sounds-toggle"
+          type="button" aria-expanded="false">
+    Sounds <span id="settingsSoundsArrow">▾</span>
+  </button>
+
+  <div id="settingsSoundsPanel" hidden>
+    <label for="language">VOICE LANGUAGE</label>
+    <select id="language">
+      <option value="en-IN">English</option>
+      <option value="te-IN">తెలుగు (Telugu)</option>
+    </select>
+
+    <label for="jarvisTechSound">TECH INTERFACE</label>
+    <select id="jarvisTechSound">
+      <option value="on">ON</option>
+      <option value="off">OFF</option>
+    </select>
+
+    <label for="backgroundVoiceToggle">BACKGROUND VOICE</label>
+    <label class="background-voice-row">
+      <input id="backgroundVoiceToggle" type="checkbox">
+      <span>Background Voice</span>
+    </label>
+  </div>
+</section>
+    <section id="memoryPanel" hidden>
+  <h3>JARVIS MEMORY CORE</h3>
+
+  <p>Manage facts saved in JARVIS local memory.</p>
+
+  <div class="memory-input-area">
+    <input
+      id="memoryInput"
+      type="text"
+      maxlength="200"
+      placeholder="Enter something to remember..."
+    >
+
+    <button id="memorySave" type="button">
+      SAVE MEMORY
+    </button>
+  </div>
+
+  <div id="memoryStatus" role="status"></div>
+
+  <div id="memoryList"></div>
+
+  <button id="memoryClearAll" type="button">
+    CLEAR ALL MEMORIES
+  </button>
+</section>
+    <section id="toolsPanel" hidden>
+      <button class="settings-sounds-toggle tool-choice" data-tool="calculator" type="button">Calculator</button>
+      <button class="settings-sounds-toggle tool-choice" data-tool="notes" type="button">Notes &amp; Tasks</button>
+      <button class="settings-sounds-toggle tool-choice" data-tool="reminders" type="button">Reminders</button>
+      <button class="settings-sounds-toggle tool-choice" data-tool="translator" type="button">Translator</button>
+      <button class="settings-sounds-toggle tool-choice" data-tool="qr" type="button">QR Scanner</button>
+</section>
+
+
+    <section id="notesOverlay" class="tool-overlay" hidden>
+        
+  <div class="calculator-card notes-card">
+        <div class="calculator-header notes-header">
+          <span>JARVIS NOTES &amp; TASKS</span>
+          <div class="calculator-heartbeat">
+            <svg class="ecg-track" viewBox="0 0 150 40" preserveAspectRatio="none">
+              <path d="M0 20 H18 L25 20 L32 5 L40 35 L48 14 L56 20 H72 L79 20 L86 5 L94 35 L102 14 L110 20 H150"
+                fill="none" stroke="#123b78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <svg class="ecg-moving" viewBox="0 0 300 40" preserveAspectRatio="none">
+              <path d="M0 20 H18 L25 20 L32 5 L40 35 L48 14 L56 20 H72 L79 20 L86 5 L94 35 L102 14 L110 20 H150 M150 20 H168 L175 20 L182 5 L190 35 L198 14 L206 20 H222 L229 20 L236 5 L244 35 L252 14 L260 20 H300"
+                fill="none" stroke="#258bff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <button id="notesClose" class="tool-close" type="button" aria-label="Close notes">×</button>
+        </div>
+
+        <div class="notes-content">
+          <label for="jarvisNoteInput">QUICK NOTES</label>
+          <textarea id="jarvisNoteInput" rows="4" placeholder="Write your note here..."></textarea>
+          <button id="jarvisSaveNote" type="button">SAVE NOTE</button>
+          <div id="jarvisNotesList"></div>
+
+          <div class="notes-divider"></div>
+
+          <label for="jarvisTaskInput">TASK MANAGER</label>
+          <div class="notes-task-entry">
+            <input id="jarvisTaskInput" type="text" placeholder="Add a new task...">
+            <button id="jarvisAddTask" type="button">ADD</button>
+          </div>
+          <div id="jarvisTasksList"></div>
+        </div>
+      </div>
+    </section>
+
+<section id="gestureOverlay" class="tool-overlay gesture-overlay" hidden>
+  <div class="gesture-screen">
+
+    <header class="gesture-header">
+      <div>
+        <h2>GESTURE CONTROL</h2>
+        <p>J.A.R.V.I.S. CONTROL CENTRE</p>
+      </div>
+      <button id="gestureClose" type="button">×</button>
+    </header>
+
+    <div class="air-touch-mode-switch">
+      <button id="airTouchScreenMode" type="button" class="air-touch-mode active" aria-pressed="true">
+        SCREEN + AIR GESTURES
+      </button>
+      <button id="airTouchArMode" type="button" class="air-touch-mode" aria-pressed="false">
+        FULL-SCREEN AR
+      </button>
+    </div>
+
+    <div id="airTouchArHud" hidden>
+      <div class="air-ar-topbar">
+        <span>J.A.R.V.I.S. // AIR INTERFACE</span>
+        <span id="airArTrackingState">CAMERA STANDBY</span>
+      </div>
+      <div class="air-ar-panel" data-air-draggable="true">
+        <span class="air-ar-eyebrow">HOLOGRAPHIC CONTROL</span>
+        <strong>WELCOME BACK</strong>
+        <p>Pinch to select · Move hand to navigate</p>
+        <div id="airArGestureReadout">WAITING FOR HAND</div>
+      </div>
+      <button id="airTouchArExit" type="button">EXIT AR MODE</button>
+    </div>
+
+    <div class="gesture-core">
+      <div class="gesture-core-ring">
+        <span>J</span>
+      </div>
+      <h3 id="gestureScreenStatus">SYSTEM STANDBY</h3>
+      <p>VOICE &amp; HAND INTERFACE</p>
+    </div>
+
+    <label class="gesture-switch">
+      <span>
+        <strong>MASTER CONTROL</strong>
+        <small>Enable or disable all gesture features</small>
+      </span>
+      <input id="gestureMasterToggle" type="checkbox">
+    </label>
+
+    <label class="gesture-switch">
+      <span>
+        <strong>VOICE MODE</strong>
+        <small>Control JARVIS using voice</small>
+      </span>
+      <input id="gestureVoiceToggle" type="checkbox">
+    </label>
+
+    <label class="gesture-switch">
+      <span>
+        <strong>HAND MODE</strong>
+        <small>Control JARVIS using camera gestures</small>
+      </span>
+      <input id="gestureHandToggle" type="checkbox">
+    </label>
+
+    <div class="gesture-preview-wrap">
+      <video id="gestureCameraPreview" autoplay muted playsinline></video>
+      <div id="gestureDetectionLabel">HAND TRACKING OFF</div>
+    </div>
+
+    <div class="gesture-camera-status">
+      <span>CAMERA STATUS</span>
+      <strong id="gestureCameraStatus">CAMERA OFF</strong>
+    </div>
+
+    <button id="gestureStop" type="button">■ STOP ALL CONTROL</button>
+
+  </div>
+</section>
+
+<section id="calculatorOverlay" class="tool-overlay" hidden>
+      <div class="calculator-card">
+        <div class="calculator-header">
+          <span>JARVIS CALCULATOR</span>
+          <div class="calculator-heartbeat">
+  <svg class="ecg-track" viewBox="0 0 150 40" preserveAspectRatio="none">
+    <path d="M0 20 H18 L25 20 L32 5 L40 35 L48 14 L56 20 H72 L79 20 L86 5 L94 35 L102 14 L110 20 H150"
+      fill="none" stroke="#123b78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <svg class="ecg-moving" viewBox="0 0 300 40" preserveAspectRatio="none">
+    <path d="M0 20 H18 L25 20 L32 5 L40 35 L48 14 L56 20 H72 L79 20 L86 5 L94 35 L102 14 L110 20 H150 M150 20 H168 L175 20 L182 5 L190 35 L198 14 L206 20 H222 L229 20 L236 5 L244 35 L252 14 L260 20 H300"
+      fill="none" stroke="#258bff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</div>
+          <button id="calculatorClose" class="calculator-close-hidden" type="button" aria-label="Close calculator">✕</button>
+        </div>
+        <div id="calculatorDisplay" class="calculator-display"
+             aria-label="Calculator display" aria-live="polite">
+          <div id="calculatorExpression">0</div>
+          <div id="calculatorResult"></div>
+        </div>
+        <div class="calculator-keys">
+          <button data-calc="clear">AC</button>
+          <button data-calc="delete">DEL</button>
+          <button data-calc="operator" data-value="%">%</button>
+          <button data-calc="operator" data-value="/">÷</button>
+          <button data-calc="number" data-value="7">7</button>
+          <button data-calc="number" data-value="8">8</button>
+          <button data-calc="number" data-value="9">9</button>
+          <button data-calc="operator" data-value="*">×</button>
+          <button data-calc="number" data-value="4">4</button>
+          <button data-calc="number" data-value="5">5</button>
+          <button data-calc="number" data-value="6">6</button>
+          <button data-calc="operator" data-value="-">−</button>
+          <button data-calc="number" data-value="1">1</button>
+          <button data-calc="number" data-value="2">2</button>
+          <button data-calc="number" data-value="3">3</button>
+          <button data-calc="operator" data-value="+">+</button>
+          <button data-calc="number" data-value="0">0</button>
+          <button data-calc="number" data-value=".">.</button>
+          <button data-calc="operator" data-value="/">÷</button>
+          <button data-calc="equals">=</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="dialpadOverlay" class="tool-overlay" hidden>
+      <div class="calculator-card dialpad-card">
+        <div class="calculator-header">
+          <span>JARVIS DIAL PAD</span>
+          <button id="dialpadClose" type="button" aria-label="Close dial pad">✕</button>
+        </div>
+        <div class="calculator-display dialpad-display">
+          <div id="dialpadNumber" aria-live="polite">Enter number</div>
+        </div>
+        <div class="calculator-keys dialpad-keys">
+          <button data-dial="1">1</button>
+          <button data-dial="2">2</button>
+          <button data-dial="3">3</button>
+          <button data-dial="4">4</button>
+          <button data-dial="5">5</button>
+          <button data-dial="6">6</button>
+          <button data-dial="7">7</button>
+          <button data-dial="8">8</button>
+          <button data-dial="9">9</button>
+          <button data-dial="clear">AC</button>
+          <button data-dial="0">0</button>
+          <button data-dial="delete">⌫</button>
+        </div>
+        <button id="dialpadCall" class="dialpad-call" type="button">CALL</button>
+      </div>
+    </section>
+
+    <section id="remindersOverlay" class="tool-overlay" hidden>
+      <div class="calculator-card notes-card reminders-card">
+        <div class="calculator-header">
+          <span>JARVIS REMINDERS</span>
+          <div class="calculator-heartbeat">
+            <svg class="ecg-track" viewBox="0 0 150 40" preserveAspectRatio="none">
+              <path d="M0 20 H18 L25 20 L32 5 L40 35 L48 14 L56 20 H72 L79 20 L86 5 L94 35 L102 14 L110 20 H150"
+                fill="none" stroke="#123b78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <svg class="ecg-moving" viewBox="0 0 300 40" preserveAspectRatio="none">
+              <path d="M0 20 H18 L25 20 L32 5 L40 35 L48 14 L56 20 H72 L79 20 L86 5 L94 35 L102 14 L110 20 H150 M150 20 H168 L175 20 L182 5 L190 35 L198 14 L206 20 H222 L229 20 L236 5 L244 35 L252 14 L260 20 H300"
+                fill="none" stroke="#258bff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <button id="remindersClose" class="tool-close" type="button" aria-label="Close reminders">×</button>
+        </div>
+
+        <div class="notes-content">
+          <label for="scheduleType">SCHEDULE TYPE</label>
+          <select id="scheduleType">
+            <option value="reminder">Reminder</option>
+            <option value="alarm">Alarm</option>
+          </select>
+
+          <label for="scheduleTask">DESCRIPTION</label>
+          <input id="scheduleTask" type="text" placeholder="What should I remind you about?">
+
+          <label for="scheduleTime">DATE & TIME</label>
+          <input id="scheduleTime" type="datetime-local">
+
+          <button id="scheduleAdd" type="button">SAVE SCHEDULE</button>
+
+          <div class="notes-divider"></div>
+          <label>YOUR SCHEDULES</label>
+          <div id="scheduleList"></div>
+        </div>
+      </div>
+    </section>
+  
+
+
+
+<section id="translatorOverlay" class="tool-overlay" hidden>
+  <div class="calculator-card notes-card translator-card">
+    <div class="calculator-header">
+      <span>JARVIS TRANSLATOR</span>
+      <div class="calculator-heartbeat">
+        <svg class="ecg-track" viewBox="0 0 150 40" preserveAspectRatio="none">
+          <path d="M0 20 H18 L25 20 L32 5 L40 35 L48 14 L56 20 H72 L79 20 L86 5 L94 35 L102 14 L110 20 H150"
+            fill="none" stroke="#123b78" stroke-width="2"/>
+        </svg>
+        <svg class="ecg-moving" viewBox="0 0 300 40" preserveAspectRatio="none">
+          <path d="M0 20 H18 L25 20 L32 5 L40 35 L48 14 L56 20 H72 L79 20 L86 5 L94 35 L102 14 L110 20 H150 M150 20 H168 L175 20 L182 5 L190 35 L198 14 L206 20 H222 L229 20 L236 5 L244 35 L252 14 L260 20 H300"
+            fill="none" stroke="#258bff" stroke-width="2.5"/>
+        </svg>
+      </div>
+      <button id="translatorClose" class="tool-close" type="button" aria-label="Close translator">×</button>
+    </div>
+
+    <div class="notes-content translator-content">
+      <div class="translator-languages">
+        <div>
+          <label for="translatorSource">FROM</label>
+          <select id="translatorSource">
+            <option selected>Auto detect</option>
+            <option>English</option>
+            <option>Telugu</option>
+            <option>Hindi</option>
+            <option>Tamil</option>
+            <option>Kannada</option>
+            <option>Malayalam</option>
+            <option>Marathi</option>
+            <option>Bengali</option>
+            <option>Gujarati</option>
+            <option>Punjabi</option>
+            <option>Urdu</option>
+            <option>Odia</option>
+            <option>Assamese</option>
+            <option>Bhojpuri</option>
+            <option>Sanskrit</option>
+            <option>Kashmiri</option>
+            <option>Konkani</option>
+            <option>Maithili</option>
+            <option>Manipuri (Meitei)</option>
+            <option>Nepali</option>
+            <option>Sindhi</option>
+            <option>Dogri</option>
+            <option>Bodo</option>
+            <option>Santali</option>
+            <option>Afrikaans</option>
+            <option>Albanian</option>
+            <option>Amharic</option>
+            <option>Arabic</option>
+            <option>Armenian</option>
+            <option>Azerbaijani</option>
+            <option>Basque</option>
+            <option>Belarusian</option>
+            <option>Bosnian</option>
+            <option>Bulgarian</option>
+            <option>Burmese</option>
+            <option>Catalan</option>
+            <option>Cebuano</option>
+            <option>Chinese (Simplified)</option>
+            <option>Chinese (Traditional)</option>
+            <option>Croatian</option>
+            <option>Czech</option>
+            <option>Danish</option>
+            <option>Dutch</option>
+            <option>Estonian</option>
+            <option>Filipino</option>
+            <option>Finnish</option>
+            <option>French</option>
+            <option>Galician</option>
+            <option>Georgian</option>
+            <option>German</option>
+            <option>Greek</option>
+            <option>Haitian Creole</option>
+            <option>Hausa</option>
+            <option>Hebrew</option>
+            <option>Hungarian</option>
+            <option>Icelandic</option>
+            <option>Igbo</option>
+            <option>Indonesian</option>
+            <option>Irish</option>
+            <option>Italian</option>
+            <option>Japanese</option>
+            <option>Javanese</option>
+            <option>Kazakh</option>
+            <option>Khmer</option>
+            <option>Korean</option>
+            <option>Kurdish</option>
+            <option>Kyrgyz</option>
+            <option>Lao</option>
+            <option>Latvian</option>
+            <option>Lithuanian</option>
+            <option>Luxembourgish</option>
+            <option>Macedonian</option>
+            <option>Malagasy</option>
+            <option>Malay</option>
+            <option>Maltese</option>
+            <option>Maori</option>
+            <option>Mongolian</option>
+            <option>Norwegian</option>
+            <option>Pashto</option>
+            <option>Persian</option>
+            <option>Polish</option>
+            <option>Portuguese</option>
+            <option>Romanian</option>
+            <option>Russian</option>
+            <option>Samoan</option>
+            <option>Serbian</option>
+            <option>Sesotho</option>
+            <option>Shona</option>
+            <option>Sinhala</option>
+            <option>Slovak</option>
+            <option>Slovenian</option>
+            <option>Somali</option>
+            <option>Spanish</option>
+            <option>Sundanese</option>
+            <option>Swahili</option>
+            <option>Swedish</option>
+            <option>Tajik</option>
+            <option>Tatar</option>
+            <option>Thai</option>
+            <option>Tibetan</option>
+            <option>Tigrinya</option>
+            <option>Turkish</option>
+            <option>Turkmen</option>
+            <option>Ukrainian</option>
+            <option>Uzbek</option>
+            <option>Vietnamese</option>
+            <option>Welsh</option>
+            <option>Xhosa</option>
+            <option>Yoruba</option>
+            <option>Zulu</option>
+            <option>Esperanto</option>
+            <option>Latin</option>
+            <option>Kinyarwanda</option>
+            <option>Uyghur</option>
+          </select>
+        </div>
+        <div>
+          <label for="translatorTarget">TO</label>
+          <select id="translatorTarget">
+            <option>English</option>
+            <option selected>Telugu</option>
+            <option>Hindi</option>
+            <option>Tamil</option>
+            <option>Kannada</option>
+            <option>Malayalam</option>
+            <option>Marathi</option>
+            <option>Bengali</option>
+            <option>Gujarati</option>
+            <option>Punjabi</option>
+            <option>Urdu</option>
+            <option>Odia</option>
+            <option>Assamese</option>
+            <option>Bhojpuri</option>
+            <option>Sanskrit</option>
+            <option>Kashmiri</option>
+            <option>Konkani</option>
+            <option>Maithili</option>
+            <option>Manipuri (Meitei)</option>
+            <option>Nepali</option>
+            <option>Sindhi</option>
+            <option>Dogri</option>
+            <option>Bodo</option>
+            <option>Santali</option>
+            <option>Afrikaans</option>
+            <option>Albanian</option>
+            <option>Amharic</option>
+            <option>Arabic</option>
+            <option>Armenian</option>
+            <option>Azerbaijani</option>
+            <option>Basque</option>
+            <option>Belarusian</option>
+            <option>Bosnian</option>
+            <option>Bulgarian</option>
+            <option>Burmese</option>
+            <option>Catalan</option>
+            <option>Cebuano</option>
+            <option>Chinese (Simplified)</option>
+            <option>Chinese (Traditional)</option>
+            <option>Croatian</option>
+            <option>Czech</option>
+            <option>Danish</option>
+            <option>Dutch</option>
+            <option>Estonian</option>
+            <option>Filipino</option>
+            <option>Finnish</option>
+            <option>French</option>
+            <option>Galician</option>
+            <option>Georgian</option>
+            <option>German</option>
+            <option>Greek</option>
+            <option>Haitian Creole</option>
+            <option>Hausa</option>
+            <option>Hebrew</option>
+            <option>Hungarian</option>
+            <option>Icelandic</option>
+            <option>Igbo</option>
+            <option>Indonesian</option>
+            <option>Irish</option>
+            <option>Italian</option>
+            <option>Japanese</option>
+            <option>Javanese</option>
+            <option>Kazakh</option>
+            <option>Khmer</option>
+            <option>Korean</option>
+            <option>Kurdish</option>
+            <option>Kyrgyz</option>
+            <option>Lao</option>
+            <option>Latvian</option>
+            <option>Lithuanian</option>
+            <option>Luxembourgish</option>
+            <option>Macedonian</option>
+            <option>Malagasy</option>
+            <option>Malay</option>
+            <option>Maltese</option>
+            <option>Maori</option>
+            <option>Mongolian</option>
+            <option>Norwegian</option>
+            <option>Pashto</option>
+            <option>Persian</option>
+            <option>Polish</option>
+            <option>Portuguese</option>
+            <option>Romanian</option>
+            <option>Russian</option>
+            <option>Samoan</option>
+            <option>Serbian</option>
+            <option>Sesotho</option>
+            <option>Shona</option>
+            <option>Sinhala</option>
+            <option>Slovak</option>
+            <option>Slovenian</option>
+            <option>Somali</option>
+            <option>Spanish</option>
+            <option>Sundanese</option>
+            <option>Swahili</option>
+            <option>Swedish</option>
+            <option>Tajik</option>
+            <option>Tatar</option>
+            <option>Thai</option>
+            <option>Tibetan</option>
+            <option>Tigrinya</option>
+            <option>Turkish</option>
+            <option>Turkmen</option>
+            <option>Ukrainian</option>
+            <option>Uzbek</option>
+            <option>Vietnamese</option>
+            <option>Welsh</option>
+            <option>Xhosa</option>
+            <option>Yoruba</option>
+            <option>Zulu</option>
+            <option>Esperanto</option>
+            <option>Latin</option>
+            <option>Kinyarwanda</option>
+            <option>Uyghur</option>
+          </select>
+        </div>
+      </div>
+
+      <label for="translatorInput">TEXT TO TRANSLATE</label>
+      <textarea id="translatorInput" rows="4" maxlength="4000"
+        placeholder="Type or paste text here..."></textarea>
+      <button id="translatorTranslate" type="button">TRANSLATE TEXT</button>
+
+      <div class="translator-camera-actions">
+        <button id="translatorStartCamera" type="button">OPEN CAMERA</button>
+        <button id="translatorChooseImage" type="button">CHOOSE PHOTO</button>
+        <input id="translatorImageUpload" type="file" accept="image/*" hidden>
+      </div>
+
+      <div id="translatorCameraStage" class="translator-camera-stage" hidden>
+        <video id="translatorPreview" autoplay playsinline></video>
+        <button id="translatorCapture" type="button">CAPTURE & TRANSLATE</button>
+      </div>
+
+      <div id="translatorStatus" aria-live="polite"></div>
+      <div id="translatorResult" class="translator-result" aria-live="polite">
+        Your translation will appear here.
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<section id="webBrowserOverlay" class="tool-overlay jarvis-browser-overlay" hidden>
+  <div class="calculator-card jarvis-browser-card">
+    <div class="calculator-header browser-header">
+      <span>JARVIS WEB BROWSER</span>
+      <button id="browserClose" class="tool-close browser-back-arrow" type="button" aria-label="Close browser">←</button>
+    </div>
+
+    <form id="browserForm" class="browser-address-row">
+      <input id="browserAddress" type="text"
+        placeholder="Search the web or enter website address..."
+        autocomplete="url" aria-label="Search or enter website address">
+      <button type="submit" aria-label="Go">GO</button>
+    </form>
+
+    <div class="browser-toolbar">
+      <button id="browserBack" type="button" aria-label="Back">←</button>
+      <button id="browserForward" type="button" aria-label="Forward">→</button>
+      <button id="browserRefresh" type="button" aria-label="Refresh">↻</button>
+      <button id="browserExternal" type="button">Open externally ↗</button>
+    </div>
+
+    <div class="browser-view">
+      <div id="browserResults" class="browser-results" aria-live="polite">
+        <div class="browser-empty-state">Search the web with JARVIS</div>
+      </div>
+      <iframe id="browserFrame" title="JARVIS web browser"
+        referrerpolicy="strict-origin-when-cross-origin" hidden></iframe>
+      <div id="browserStatus" class="browser-status" aria-live="polite">
+        Enter a website or search term to begin.
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+<section class="chat-area">
+      <div class="chat-head">
+        <button id="chatBackButton" type="button" aria-label="Exit chat">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+          </svg>
+        </button>
+        <button id="jarvisMuteButton" type="button" aria-label="Mute JARVIS" title="Mute JARVIS">
+          <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 5 6 9H3v6h3l5 4z"/>
+            <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+            <path d="M18.5 5.5a9 9 0 0 1 0 13"/>
+          </svg>
+        </button>
+        <b>CONVERSATION</b><button id="clear" class="clear" type="button">Clear</button></div>
+      <div id="messages" class="messages" aria-live="polite">
+        <div class="bubble jarvis">Hello! Say “Hello JARVIS” or type a message to begin.</div>
+      </div>
+      <form id="form" class="composer">
+        <input id="prompt" autocomplete="off" maxlength="4000" placeholder="Ask JARVIS anything..." aria-label="Message JARVIS">
+ <button id="camera" type="button" aria-label="Open camera"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5h-4l-2 3H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-3l-2-3Z"/><circle cx="12" cy="14" r="3"/></svg></button>     
+ <button id="send" type="submit" aria-label="Send message"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m-7 7 7-7 7 7"/></svg></button>
+      </form>
+    </section>
+    <footer>JA
+RVIS v1.0 · Microphone works while this app is open</footer>
+  </main>
+  <script src="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.js"></script>
+<script src="/app.js?v=26"></script>
+<script src="/gesture-control.js?v=12"></script>
+<script src="/reminders.js"></script>
+<script src="/navigation.js?v=7"></script>
+</body>
+</html>
